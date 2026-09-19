@@ -1,0 +1,44 @@
+{
+  "name": "geotrack-client",
+  "version": "0.1.0",
+  "description": "Client for consuming a Django geotrack backend (IP-based login location) from Next.js/React apps",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/useLoginLocation.d.ts",
+      "default": "./dist/useLoginLocation.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/react": "^18.2.0"
+  },
+  "keywords": [
+    "geolocation",
+    "django",
+    "nextjs",
+    "ip-geolocation",
+    "login-tracking"
+  ],
+  "license": "MIT"
+}
