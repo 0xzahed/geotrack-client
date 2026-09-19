@@ -1,13 +1,13 @@
 # Next.js Usage Example
 
 ```bash
-npm install geotrack-client
+npm install @0xzahed/geotrack-client
 ```
 
 ## Basic client usage (any component / server action)
 
 ```ts
-import { GeotrackClient, formatLocation } from "geotrack-client";
+import { GeotrackClient, formatLocation } from "@0xzahed/geotrack-client";
 
 const client = new GeotrackClient({
   baseUrl: "https://your-django-api.com/api/geotrack",
@@ -24,8 +24,8 @@ console.log(formatLocation(latest)); // "Dhaka, Dhaka Division, Bangladesh"
 
 ```tsx
 "use client";
-import { GeotrackClient } from "geotrack-client";
-import { useLoginLocation } from "geotrack-client/react";
+import { GeotrackClient } from "@0xzahed/geotrack-client";
+import { useLoginLocation } from "@0xzahed/geotrack-client/react";
 
 const client = new GeotrackClient({
   baseUrl: process.env.NEXT_PUBLIC_API_URL + "/api/geotrack",

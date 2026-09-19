@@ -1,5 +1,5 @@
 {
-  "name": "geotrack-client",
+  "name": "@0xzahed/geotrack-client",
   "version": "0.1.0",
   "description": "Client for consuming a Django geotrack backend (IP-based login location) from Next.js/React apps",
   "author": "0xzahed",

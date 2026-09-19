@@ -1,4 +1,4 @@
-# geotrack-client
+# @0xzahed/geotrack-client
 
 TypeScript client for consuming a [`django-geotrack`](https://github.com/0xzahed/django-geotrack)
 backend from Next.js / React apps.
@@ -10,7 +10,7 @@ package is the frontend half: fetch that data back and display it.
 ## Install
 
 ```bash
-npm install geotrack-client
+npm install @0xzahed/geotrack-client
 ```
 
 Works with plain fetch (Node 18+, browsers) — React is only needed if you use
@@ -19,7 +19,7 @@ the optional `useLoginLocation` hook.
 ## Quick start
 
 ```ts
-import { GeotrackClient, formatLocation } from "geotrack-client";
+import { GeotrackClient, formatLocation } from "@0xzahed/geotrack-client";
 
 const client = new GeotrackClient({
   baseUrl: "https://your-django-api.com/api/geotrack",
@@ -36,8 +36,8 @@ console.log(formatLocation(latest)); // "Dhaka, Dhaka Division, Bangladesh"
 
 ```tsx
 "use client";
-import { GeotrackClient } from "geotrack-client";
-import { useLoginLocation } from "geotrack-client/react";
+import { GeotrackClient } from "@0xzahed/geotrack-client";
+import { useLoginLocation } from "@0xzahed/geotrack-client/react";
 
 const client = new GeotrackClient({
   baseUrl: process.env.NEXT_PUBLIC_API_URL + "/api/geotrack",
