@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { GeotrackClient, LoginLocation } from "./index";
+import { GeotrackClient, LoginLocation } from "./index.js";
 
 export function useLoginLocation(client: GeotrackClient) {
   const [location, setLocation] = useState<LoginLocation | null>(null);

@@ -2,23 +2,52 @@
   "name": "geotrack-client",
   "version": "0.1.0",
   "description": "Client for consuming a Django geotrack backend (IP-based login location) from Next.js/React apps",
+  "author": "0xzahed",
+  "license": "MIT",
   "main": "dist/index.js",
+  "module": "dist/esm/index.js",
   "types": "dist/index.d.ts",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
     },
     "./react": {
-      "types": "./dist/useLoginLocation.d.ts",
-      "default": "./dist/useLoginLocation.js"
-    }
+      "import": {
+        "types": "./dist/esm/useLoginLocation.d.ts",
+        "default": "./dist/esm/useLoginLocation.js"
+      },
+      "require": {
+        "types": "./dist/useLoginLocation.d.ts",
+        "default": "./dist/useLoginLocation.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xzahed/geotrack-client.git"
+  },
+  "bugs": "https://github.com/0xzahed/geotrack-client/issues",
+  "homepage": "https://github.com/0xzahed/geotrack-client#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc -p tsconfig.esm.json && node scripts/write-esm-pkg.cjs",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
@@ -39,6 +68,5 @@
     "nextjs",
     "ip-geolocation",
     "login-tracking"
-  ],
-  "license": "MIT"
+  ]
 }
