@@ -1,35 +1,44 @@
+"use client";
 /**
- * Optional React hook — only used if you import from "geotrack-client/react".
+ * Optional React hook — only used if you import from "@0xzahed/geotrack-client/react".
  * Requires react as a peer dependency.
  */
 
-import { useEffect, useState } from "react";
-import { GeotrackClient, LoginLocation } from "./index.js";
+import { useCallback, useEffect, useState } from "react";
+import type { GeotrackClient, LoginLocation } from "./index.js";
 
-export function useLoginLocation(client: GeotrackClient) {
-  const [location, setLocation] = useState<LoginLocation | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+interface State {
+  location: LoginLocation | null;
+  loading: boolean;
+  error: Error | null;
+}
+
+const LOADING: State = { location: null, loading: true, error: null };
+
+/**
+ * Loads the latest login location. Create the client outside the component, or with useMemo:
+ * a client that is new on every render starts a new request on every render.
+ */
+export function useLoginLocation(client: GeotrackClient): State & { refetch: () => void } {
+  const [state, setState] = useState<State>(LOADING);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
+    const ctrl = new AbortController();
+    setState((s) => (s === LOADING ? s : LOADING));
 
-    client
-      .getLatestLocation()
-      .then((loc) => {
-        if (!cancelled) setLocation(loc);
-      })
-      .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err : new Error(String(err)));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+    client.getLatestLocation({ signal: ctrl.signal }).then(
+      (location) => {
+        if (!ctrl.signal.aborted) setState({ location, loading: false, error: null });
+      },
+      (err) => {
+        if (!ctrl.signal.aborted) setState({ location: null, loading: false, error: err instanceof Error ? err : new Error(String(err)) });
+      },
+    );
 
-    return () => {
-      cancelled = true;
-    };
-  }, [client]);
+    return () => ctrl.abort();
+  }, [client, attempt]);
 
-  return { location, loading, error };
+  const refetch = useCallback(() => setAttempt((n) => n + 1), []);
+  return { ...state, refetch };
 }
