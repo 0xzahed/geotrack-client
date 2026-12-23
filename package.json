@@ -1,15 +1,19 @@
 {
   "name": "@0xzahed/geotrack-client",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Client for consuming a Django geotrack backend (IP-based login location) from Next.js/React apps",
   "author": "0xzahed",
   "license": "MIT",
+  "type": "commonjs",
   "main": "dist/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/index.d.ts",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -34,6 +38,13 @@
     },
     "./package.json": "./package.json"
   },
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/useLoginLocation.d.ts"
+      ]
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/0xzahed/geotrack-client.git"
@@ -48,7 +59,10 @@
   },
   "scripts": {
     "build": "tsc && tsc -p tsconfig.esm.json && node scripts/write-esm-pkg.cjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "react": ">=17"
@@ -59,8 +73,14 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^5.4.0",
-    "@types/react": "^18.2.0"
+    "vitest": "^4.1.12"
   },
   "keywords": [
     "geolocation",

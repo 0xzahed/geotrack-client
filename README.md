@@ -45,7 +45,7 @@ const client = new GeotrackClient({
 });
 
 export default function LastLoginBadge() {
-  const { location, loading, error } = useLoginLocation(client);
+  const { location, loading, error, refetch } = useLoginLocation(client);
 
   if (loading) return <span>Loading location…</span>;
   if (error) return null;
@@ -58,6 +58,8 @@ export default function LastLoginBadge() {
 }
 ```
 
+Create the client outside the component, or with `useMemo`. A client that is new on every render starts a new request on every render.
+
 ## API
 
 ### `new GeotrackClient(options)`
@@ -65,7 +67,9 @@ export default function LastLoginBadge() {
 | Option | Type | Description |
 |---|---|---|
 | `baseUrl` | `string` | Base URL of the geotrack API, e.g. `https://api.example.com/api/geotrack` |
-| `getAuthHeaders` | `() => Record<string, string>` | Optional. Called per request — return auth headers |
+| `getAuthHeaders` | `() => Record<string, string>` | Optional. Called per request — return auth headers. May be async |
+| `credentials` | `"omit" \| "same-origin" \| "include"` | Optional. Use `"include"` for Django session login on another origin |
+| `timeoutMs` | `number` | Optional. Default `10000`, `0` turns it off |
 | `fetchImpl` | `typeof fetch` | Optional. Custom fetch implementation (defaults to global `fetch`) |
 
 ### Methods
@@ -73,7 +77,25 @@ export default function LastLoginBadge() {
 | Method | Returns | Endpoint |
 |---|---|---|
 | `getLatestLocation()` | `Promise<LoginLocation>` | `GET /latest-location/` |
-| `getLoginHistory()` | `Promise<{ results: LoginLocation[]; count: number }>` | `GET /login-history/` |
+| `getLoginHistory({ page? })` | `Promise<{ results, count, next, previous }>` | `GET /login-history/` |
+
+Both accept `{ signal }` to cancel the request. `getLoginHistory` works with and without Django REST Framework pagination.
+
+### Errors
+
+An error status rejects with a `GeotrackError`:
+
+```ts
+import { GeotrackError } from "@0xzahed/geotrack-client";
+
+try {
+  await client.getLatestLocation();
+} catch (err) {
+  if (err instanceof GeotrackError && err.status === 404) {
+    // this user has no login history yet
+  }
+}
+```
 
 ### `formatLocation(loc)`
 
@@ -98,7 +120,8 @@ interface LoginLocation {
 ```
 
 Both endpoints require authentication (`IsAuthenticated` on the Django side) —
-pass credentials via `getAuthHeaders`.
+pass a token via `getAuthHeaders`, or set `credentials: "include"` for session cookies
+(the backend must then allow your origin and credentials in its CORS settings).
 
 ## Dual ESM + CJS
 
