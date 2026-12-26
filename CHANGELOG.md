@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-12-26
+
+Fixed
+
+- `formatLocation()` returns "Unknown location" for `null` and `undefined`. It crashed when a component rendered it before the location was loaded.
+
 ## 0.2.0 - 2026-12-23
 
 Fixed

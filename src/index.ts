@@ -128,8 +128,9 @@ export class GeotrackClient {
 
 /**
  * Formats a LoginLocation into a human-readable string, e.g.
- * "Dhaka, Dhaka Division, Bangladesh"
+ * "Dhaka, Dhaka Division, Bangladesh". Gives "Unknown location" for null and
+ * undefined, so the `location` of useLoginLocation can be passed while it loads.
  */
-export function formatLocation(loc: Pick<LoginLocation, "city" | "division" | "country">): string {
-  return [loc.city, loc.division, loc.country].filter(Boolean).join(", ") || "Unknown location";
+export function formatLocation(loc: Partial<Pick<LoginLocation, "city" | "division" | "country">> | null | undefined): string {
+  return [loc?.city, loc?.division, loc?.country].filter(Boolean).join(", ") || "Unknown location";
 }

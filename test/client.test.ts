@@ -90,4 +90,9 @@ describe("formatLocation", () => {
     expect(formatLocation({ city: null, division: null, country: "Bangladesh" })).toBe("Bangladesh");
     expect(formatLocation({ city: null, division: null, country: null })).toBe("Unknown location");
   });
+  it("accepts a location that is not loaded yet", () => {
+    expect(formatLocation(null)).toBe("Unknown location");
+    expect(formatLocation(undefined)).toBe("Unknown location");
+    expect(formatLocation({ city: "Dhaka" })).toBe("Dhaka");
+  });
 });
