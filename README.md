@@ -99,7 +99,7 @@ try {
 
 ### `formatLocation(loc)`
 
-Joins `city`, `division`, `country` into a readable string — `"Dhaka, Dhaka Division, Bangladesh"`, or `"Unknown location"` when empty.
+Joins `city`, `division`, `country` into a readable string — `"Dhaka, Dhaka Division, Bangladesh"`, or `"Unknown location"` when it is empty, `null` or `undefined`.
 
 ### `LoginLocation`
 
